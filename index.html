@@ -2,15 +2,117 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/mn-favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/mn-favicon.png" />
+    <link rel="apple-touch-icon" href="/mn-favicon.png" />
+
+    <title>MN Digital Solutions | Website Development, AI &amp; Automation</title>
+    <meta
+      name="description"
+      content="MN Digital Solutions (Naresh Digital) builds modern business websites, web applications, AI solutions, and workflow automation services in Chennai and worldwide."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="MN Digital Solutions" />
+    <link rel="canonical" href="https://naresh-digital.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MN Digital Solutions" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="MN Digital Solutions | Website Development, AI &amp; Automation" />
+    <meta
+      property="og:description"
+      content="MN Digital Solutions (Naresh Digital) builds modern business websites, web applications, AI solutions, and workflow automation services in Chennai and worldwide."
+    />
+    <meta property="og:url" content="https://naresh-digital.vercel.app/" />
+    <meta property="og:image" content="https://naresh-digital.vercel.app/mn-favicon.png" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MN Digital Solutions | Website Development, AI &amp; Automation" />
+    <meta
+      name="twitter:description"
+      content="MN Digital Solutions (Naresh Digital) builds modern business websites, web applications, AI solutions, and workflow automation services in Chennai and worldwide."
+    />
+    <meta name="twitter:image" content="https://naresh-digital.vercel.app/mn-favicon.png" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>MN Digital Solutions</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://naresh-digital.vercel.app/#organization",
+            "name": "MN Digital Solutions",
+            "alternateName": ["Naresh Digital", "Naresh Digital Solutions"],
+            "url": "https://naresh-digital.vercel.app/",
+            "logo": "https://naresh-digital.vercel.app/mn-favicon.png",
+            "email": "naresh.digitalservices@gmail.com",
+            "areaServed": [
+              { "@type": "City", "name": "Chennai" },
+              { "@type": "Country", "name": "India" }
+            ],
+            "sameAs": [
+              "https://linkedin.com/in/m-naresh",
+              "https://www.instagram.com/grow.withmn",
+              "https://github.com/Naresh-0831"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://naresh-digital.vercel.app/#website",
+            "name": "MN Digital Solutions",
+            "alternateName": "Naresh Digital",
+            "url": "https://naresh-digital.vercel.app/",
+            "publisher": {
+              "@id": "https://naresh-digital.vercel.app/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "name": "Website Development Services",
+            "provider": {
+              "@id": "https://naresh-digital.vercel.app/#organization"
+            },
+            "serviceType": "Web Development, Business Website Development, Responsive Web Applications",
+            "areaServed": ["Chennai", "India", "Worldwide"],
+            "url": "https://naresh-digital.vercel.app/#services"
+          },
+          {
+            "@type": "Service",
+            "name": "AI Solutions for Businesses",
+            "provider": {
+              "@id": "https://naresh-digital.vercel.app/#organization"
+            },
+            "serviceType": "AI Integration and Intelligent Systems",
+            "areaServed": ["Chennai", "India", "Worldwide"],
+            "url": "https://naresh-digital.vercel.app/#services"
+          },
+          {
+            "@type": "Service",
+            "name": "Workflow Automation Services",
+            "provider": {
+              "@id": "https://naresh-digital.vercel.app/#organization"
+            },
+            "serviceType": "Business Process and API Workflow Automation",
+            "areaServed": ["Chennai", "India", "Worldwide"],
+            "url": "https://naresh-digital.vercel.app/#services"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

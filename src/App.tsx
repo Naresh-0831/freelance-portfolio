@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
@@ -12,6 +13,7 @@ import Pricing from "./pages/Pricing";
 import RequestQuote from "./pages/RequestQuote";
 
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
+import { applyRouteSeo } from "./utils/seo";
 import "./styles/global.css";
 
 function App() {
@@ -20,6 +22,10 @@ function App() {
     path === "/terms-and-conditions" || path === "/privacy-policy";
 
   useSmoothScroll(!isLegalPage);
+
+  useEffect(() => {
+    applyRouteSeo(path);
+  }, [path]);
 
   if (path === "/terms-and-conditions") {
     return <TermsAndConditions />;
@@ -60,8 +66,9 @@ function App() {
         <About />
         <Process />
         <Contact />
-        <Footer />
       </main>
+
+      <Footer />
     </>
   );
 }
