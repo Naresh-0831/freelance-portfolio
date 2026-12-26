@@ -1,158 +1,244 @@
 /* =========================
-   PROCESS
+   PROCESS TIMELINE
+   Architectural Obsidian + Champagne
 ========================= */
 
 .process {
   padding: var(--section-padding) 0;
   background: transparent;
   border-top: 1px solid var(--border);
-}
-.process-heading {
-  max-width: 760px;
-}
-
-/* =========================
-   PROCESS GRID
-========================= */
-
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  margin-top: 70px;
-}
-
-.process-card {
   position: relative;
-  min-height: 260px;
-  padding: 0 32px;
-  border-left: 1px solid var(--border);
-}
-
-.process-card:first-child {
-  padding-left: 0;
-  border-left: none;
-}
-
-.process-card:last-child {
-  padding-right: 0;
 }
 
 /* =========================
-   TOP
+   HEADER
 ========================= */
 
-.process-top {
-  display: flex;
-  align-items: center;
-  margin-bottom: 45px;
+.process-header {
+  max-width: 740px;
+  margin-bottom: clamp(3rem, 6vw, 4.75rem);
 }
 
-.process-number {
-  color: var(--accent);
-  font-size: var(--text-label);
+.process-title {
+  margin-top: 1.35rem;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  line-height: var(--line-heading);
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.process-title span {
+  color: var(--text-secondary);
   font-weight: 600;
-  letter-spacing: 1px;
 }
 
-.process-line {
-  flex: 1;
-  height: 1px;
-  margin-left: 18px;
-  background: var(--border);
-}
-
-/* =========================
-   CONTENT
-========================= */
-
-.process-card h3 {
-  margin-bottom: 16px;
-  font-size: var(--text-card-title);
-  line-height: 1.1;
-  letter-spacing: -1.2px;
-}
-
-.process-card p {
-  max-width: 230px;
+.process-lead {
+  max-width: 580px;
+  margin-top: 1.35rem;
   color: var(--text-secondary);
   font-size: var(--text-body);
+  line-height: var(--line-body);
+}
+
+/* =========================
+   CONNECTED TIMELINE (DESKTOP)
+========================= */
+
+.process-timeline {
+  position: relative;
+}
+
+.process-rail {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.process-rail-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    rgba(227, 184, 115, 0.55) 100%
+  );
+  transform-origin: left center;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.8vw, 2.25rem);
+  position: relative;
+  z-index: 1;
+}
+
+.process-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.process-node-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.process-node {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-accent);
+  background: var(--bg-primary);
+  flex-shrink: 0;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.process-node-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.process-step-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.process-step-body {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    rgba(17, 19, 24, 0.85) 0%,
+    rgba(10, 11, 14, 0.92) 100%
+  );
+  flex: 1;
+  transition:
+    transform 0.35s var(--ease-out-expo),
+    border-color 0.25s ease;
+}
+
+.process-step:hover .process-node {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px rgba(227, 184, 115, 0.12), 0 0 22px rgba(227, 184, 115, 0.24);
+}
+
+.process-step:hover .process-step-body {
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+}
+
+.process-step-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.process-step-body p {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
   line-height: 1.65;
 }
 
 /* =========================
-   HOVER
+   TABLET & MOBILE (VERTICAL TIMELINE)
 ========================= */
 
-.process-card {
-  transition: transform var(--transition);
-}
-
-.process-card:hover {
-  transform: translateY(-5px);
-}
-
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 900px) {
-  .process-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 50px 0;
+@media (max-width: 960px) {
+  .process-rail {
+    top: 14px;
+    bottom: 14px;
+    left: 14px;
+    right: auto;
+    width: 1px;
+    height: auto;
   }
 
-  .process-card {
-    min-height: 220px;
+  .process-rail-fill {
+    transform-origin: top center;
   }
 
-  .process-card:nth-child(3) {
-    padding-left: 0;
-    border-left: none;
-  }
-
-  .process-card:nth-child(4) {
-    padding-right: 0;
-  }
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 600px) {
-  .process {
-    padding: var(--section-padding) 0;
-  }
-
-  .process-grid {
+  .process-steps {
     grid-template-columns: 1fr;
-    gap: 0;
-    margin-top: 50px;
+    gap: 1.5rem;
   }
 
-  .process-card,
-  .process-card:first-child,
-  .process-card:last-child {
-    min-height: auto;
-    padding: 26px 0;
-    border-left: none;
-    border-bottom: 1px solid var(--border);
+  .process-step {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 1.15rem;
+    align-items: start;
   }
 
-  .process-card:last-child {
-    border-bottom: none;
+  .process-node-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    padding-top: 2px;
   }
 
-  .process-top {
-    margin-bottom: 28px;
+  .process-step-body {
+    padding: 1.35rem 1.4rem;
   }
 
-  .process-card h3 {
-    font-size: var(--text-card-title);
+  .process-step:hover .process-step-body {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .process-header {
+    margin-bottom: 2.5rem;
   }
 
-  .process-card p {
-    max-width: 100%;
+  .process-title {
+    letter-spacing: -0.03em;
+  }
+
+  .process-step-body h3 {
+    font-size: 1.35rem;
+  }
+
+  .process-step-body p {
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .process-node,
+  .process-step-body {
+    transition: none;
+  }
+
+  .process-step:hover .process-step-body {
+    transform: none;
   }
 }

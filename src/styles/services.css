@@ -1,81 +1,63 @@
 /* =========================
-   SERVICES
+   SERVICES SECTION
+   Architectural Obsidian + Champagne Bento
 ========================= */
+
 .services {
   padding: var(--section-padding) 0;
   background: transparent;
   border-top: 1px solid var(--border);
+  position: relative;
 }
 
 /* =========================
-   SECTION HEADING
+   HEADER
 ========================= */
 
-.section-heading {
+.services-header {
   max-width: 760px;
-  margin-bottom: 65px;
+  margin-bottom: clamp(2.75rem, 5vw, 4.25rem);
 }
 
-.section-label {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-
-  margin-bottom: 24px;
-
-  color: var(--text-secondary);
-
-  font-size: var(--text-label);
-  font-weight: 600;
-
-  letter-spacing: 1.5px;
-}
-
-.section-label span {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-
-  background: var(--accent);
-
-  box-shadow: 0 0 12px var(--accent);
-}
-
-.section-heading h2 {
+.services-title {
+  margin-top: 1.35rem;
+  font-family: var(--font-display);
   font-size: var(--text-section);
   line-height: var(--line-heading);
-
-  letter-spacing: -3px;
-
+  letter-spacing: -0.04em;
   font-weight: 700;
+  color: var(--text-primary);
 }
 
-.section-heading h2 span {
+.services-title span {
   color: var(--text-secondary);
+  font-weight: 600;
 }
 
-.section-heading p {
-  max-width: 620px;
-
-  margin-top: 28px;
-
+.services-lead {
+  max-width: 600px;
+  margin-top: 1.5rem;
   color: var(--text-secondary);
-
   font-size: var(--text-body);
   line-height: var(--line-body);
 }
 
 /* =========================
-   SERVICE GRID
+   ASYMMETRIC BENTO GRID
 ========================= */
 
-.services-grid {
+.services-bento {
   display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.15rem;
+}
 
-  grid-template-columns: repeat(2, 1fr);
+.service-card--wide {
+  grid-column: span 7;
+}
 
-  gap: 20px;
+.service-card--narrow {
+  grid-column: span 5;
 }
 
 /* =========================
@@ -83,61 +65,58 @@
 ========================= */
 
 .service-card {
-  min-height: 340px;
-
-  padding: 32px;
-
+  position: relative;
+  min-width: 0;
+  min-height: 310px;
+  padding: clamp(1.6rem, 2.8vw, 2.25rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-
-  position: relative;
-  overflow: hidden;
+  gap: 2rem;
 
   border: 1px solid var(--border);
-
-  border-radius: var(--radius-lg);
-
-  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    180deg,
+    rgba(17, 19, 24, 0.9) 0%,
+    rgba(10, 11, 14, 0.94) 100%
+  );
+  overflow: hidden;
 
   transition:
-    transform var(--transition),
-    border-color var(--transition),
-    background var(--transition);
+    transform 0.38s var(--ease-out-expo),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.38s ease;
 }
 
+/* Subtle champagne top hairline on hover */
 .service-card::before {
   content: "";
-
   position: absolute;
-
-  width: 180px;
-  height: 180px;
-
-  right: -80px;
-  bottom: -80px;
-
-  background: var(--accent);
-
-  opacity: 0.08;
-
-  filter: blur(80px);
-
-  border-radius: 50%;
-
-  transition: opacity var(--transition);
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent) 50%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
 
 .service-card:hover {
-  transform: translateY(-6px);
-
-  border-color: rgba(255, 255, 255, 0.16);
-
-  background: rgba(255, 255, 255, 0.055);
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
 }
 
 .service-card:hover::before {
-  opacity: 0.14;
+  opacity: 0.85;
 }
 
 /* =========================
@@ -146,75 +125,88 @@
 
 .service-top {
   display: flex;
-
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.service-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
 }
 
 .service-number {
-  color: #FFFFFF;  
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
 
-  font-size: var(--text-label);
+.service-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
 
-  letter-spacing: 1px;
+.service-card:hover .service-icon {
+  background: rgba(227, 184, 115, 0.16);
 }
 
 .service-arrow {
   width: 40px;
   height: 40px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  border: 1px solid var(--border);
-
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
-
   color: var(--text-secondary);
-
   transition:
-    transform var(--transition),
-    color var(--transition),
-    background var(--transition);
+    transform 0.32s var(--ease-out-expo),
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .service-card:hover .service-arrow {
-  transform: translate(3px, -3px);
-
-  color: #050505;
-
-  background: var(--text-primary);
+  transform: translate(2px, -2px);
+  color: #070707;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 /* =========================
    CARD CONTENT
 ========================= */
 
-.service-content {
-  position: relative;
-
-  z-index: 1;
+.service-content h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 0.85rem;
+  transition: color 0.25s ease;
 }
 
-.service-content h3 {
-  margin-bottom: 16px;
-  color: #FDDC5C;
-  font-size: var(--text-card-title);
-
-  line-height: 1.1;
-
-  letter-spacing: -1.2px;
+.service-card:hover .service-content h3 {
+  color: var(--accent);
 }
 
 .service-content p {
-  max-width: 500px;
-
+  max-width: 520px;
   color: var(--text-secondary);
-
-  font-size: 16.5px;
-
+  font-size: 0.98rem;
   line-height: 1.65;
 }
 
@@ -224,66 +216,87 @@
 
 .service-tags {
   display: flex;
-
   flex-wrap: wrap;
-
-  gap: 8px;
-
-  position: relative;
-
-  z-index: 1;
+  gap: 0.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
 }
 
 .service-tags span {
-  padding: 8px 12px;
-
+  padding: 0.42rem 0.82rem;
   border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
 
-  border-radius: 999px;
-
-  color: var(--text-muted);
-
-  font-size: var(--text-label);
+.service-card:hover .service-tags span {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 /* =========================
    TABLET
 ========================= */
 
-@media (max-width: 800px) {
-
-  .services-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 960px) {
+  .services-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .service-card--wide,
+  .service-card--narrow {
+    grid-column: span 1;
+  }
 }
 
 /* =========================
    MOBILE
 ========================= */
 
-@media (max-width: 600px) {
-
-  .services {
-    padding: var(--section-padding) 0;
+@media (max-width: 640px) {
+  .services-bento {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
-  .section-heading {
-    margin-bottom: 45px;
+  .services-header {
+    margin-bottom: 2.25rem;
   }
 
-  .section-heading h2 {
-    letter-spacing: -2px;
-  }
-
-  .section-heading p {
-    margin-top: 22px;
+  .services-title {
+    letter-spacing: -0.03em;
   }
 
   .service-card {
-    min-height: 300px;
-
-    padding: 24px;
+    min-height: auto;
+    padding: 1.45rem;
+    gap: 1.5rem;
   }
 
+  .service-card:hover {
+    transform: none;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card::before,
+  .service-arrow,
+  .service-icon {
+    transition: none;
+  }
+
+  .service-card:hover {
+    transform: none;
+  }
 }

@@ -1,0 +1,425 @@
+/* =========================
+   REQUEST A QUOTE PAGE
+   Architectural Obsidian + Champagne
+========================= */
+
+.quote-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.quote-section {
+  padding: clamp(7.25rem, 11vw, 9rem) 0 clamp(4rem, 7vw, 6rem);
+}
+
+.quote-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 2rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition:
+    color 0.22s ease,
+    transform 0.25s var(--ease-out-expo);
+}
+
+.quote-back-link:hover {
+  color: var(--accent);
+  transform: translateX(-3px);
+}
+
+.quote-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+/* =========================
+   LEFT EDITORIAL COLUMN
+========================= */
+
+.quote-intro {
+  position: sticky;
+  top: 108px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.quote-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+}
+
+.quote-title span {
+  display: block;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.quote-lead {
+  max-width: 440px;
+  color: var(--text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+}
+
+.quote-note-card {
+  margin-top: 0.75rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(17, 19, 24, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.quote-note-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.quote-note-card p {
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.quote-note-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color 0.22s ease;
+}
+
+.quote-note-link:hover {
+  color: var(--accent-hover);
+}
+
+/* =========================
+   FORM CARD
+========================= */
+
+.quote-card {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  padding: clamp(1.65rem, 3.4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    180deg,
+    rgba(17, 19, 24, 0.94) 0%,
+    rgba(9, 10, 13, 0.97) 100%
+  );
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.quote-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 32px;
+  right: 32px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent) 48%,
+    transparent
+  );
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* Selected Service Banner */
+.quote-selected-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 1.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-accent);
+  background: var(--accent-soft);
+}
+
+.quote-selected-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.quote-selected-value {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Form Fields */
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.quote-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.quote-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.quote-field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+
+.quote-field label span {
+  color: var(--accent);
+}
+
+.quote-field label .quote-optional {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.quote-field input,
+.quote-field select,
+.quote-field textarea {
+  width: 100%;
+  padding: 0.82rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #07080a;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  outline: none;
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.quote-field input,
+.quote-field select {
+  min-height: 46px;
+}
+
+.quote-field select {
+  cursor: pointer;
+}
+
+.quote-field select option {
+  background: #111318;
+  color: var(--text-primary);
+}
+
+.quote-field textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+
+.quote-field input::placeholder,
+.quote-field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.quote-field input:focus,
+.quote-field select:focus,
+.quote-field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(227, 184, 115, 0.14);
+}
+
+.quote-field input[aria-invalid="true"],
+.quote-field select[aria-invalid="true"],
+.quote-field textarea[aria-invalid="true"] {
+  border-color: rgba(248, 113, 113, 0.65);
+}
+
+.quote-field input:disabled,
+.quote-field select:disabled,
+.quote-field textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.quote-field-error {
+  font-size: 0.76rem;
+  color: #fca5a5;
+  line-height: 1.4;
+}
+
+.quote-error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.07);
+  color: #fca5a5;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.quote-error-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.quote-submit-btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 0.3rem;
+}
+
+.quote-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.quote-spinner {
+  animation: quote-spin 0.9s linear infinite;
+}
+
+@keyframes quote-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.quote-privacy {
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* =========================
+   THANK-YOU STATE
+========================= */
+
+.quote-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem 0.5rem;
+}
+
+.quote-success svg {
+  color: var(--accent);
+}
+
+.quote-success h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.quote-success p {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.68;
+  max-width: 480px;
+}
+
+.quote-success strong {
+  color: var(--accent);
+}
+
+.quote-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 960px) {
+  .quote-layout {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .quote-intro {
+    position: static;
+  }
+
+  .quote-lead {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 640px) {
+  .quote-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-success-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .quote-success-actions .btn-primary,
+  .quote-success-actions .btn-secondary {
+    width: 100%;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-back-link,
+  .quote-field input,
+  .quote-field select,
+  .quote-field textarea {
+    transition: none;
+  }
+
+  .quote-spinner {
+    animation: none;
+  }
+}

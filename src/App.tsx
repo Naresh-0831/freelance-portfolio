@@ -8,19 +8,47 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import TermsAndConditions from "./pages/TermsAndConditions";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Pricing from "./pages/Pricing";
+import RequestQuote from "./pages/RequestQuote";
 
+import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import "./styles/global.css";
 
 function App() {
   const path = window.location.pathname;
+  const isLegalPage =
+    path === "/terms-and-conditions" || path === "/privacy-policy";
 
-if (path === "/terms-and-conditions") {
-  return <TermsAndConditions />;
-}
+  useSmoothScroll(!isLegalPage);
 
-if (path === "/privacy-policy") {
-  return <PrivacyPolicy />;
-}
+  if (path === "/terms-and-conditions") {
+    return <TermsAndConditions />;
+  }
+
+  if (path === "/privacy-policy") {
+    return <PrivacyPolicy />;
+  }
+
+  if (path === "/pricing") {
+    return (
+      <>
+        <Navbar />
+        <Pricing />
+        <Footer />
+      </>
+    );
+  }
+
+  if (path === "/request-a-quote") {
+    return (
+      <>
+        <Navbar />
+        <RequestQuote />
+        <Footer />
+      </>
+    );
+  }
+
   return (
     <>
       <Navbar />

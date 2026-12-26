@@ -1,287 +1,231 @@
-
-import { useState, type FormEvent } from "react";
-import emailjs from "@emailjs/browser";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import "../styles/navbar.css";
 
+const navItems = [
+  { label: "About", hash: "#about" },
+  { label: "Services", hash: "#services" },
+  { label: "Projects", hash: "#projects" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Contact", hash: "#contact" },
+];
+
 function Navbar() {
-  const [isInquiryOpen, setIsInquiryOpen] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const pathname = typeof window !== "undefined" ? window.location.pathname : "/";
+  const isPricingPage = pathname === "/pricing";
+  const isSubPage = pathname === "/pricing" || pathname === "/request-a-quote";
+  const resolveHref = (item: { hash?: string; href?: string }) =>
+    item.href ? item.href : isSubPage ? `/${item.hash}` : item.hash ?? "#home";
+  const homeHref = isSubPage ? "/" : "#home";
+  const contactHref = isSubPage ? "/#contact" : "#contact";
 
-  const [formData, setFormData] = useState({
-    from_name: "",
-    from_email: "",
-    service: "",
-    budget: "",
-    timeline: "",
-    message: "",
-  });
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const handleChange = (
-    event: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
-  ) => {
-    const { name, value } = event.target;
+  const headerRef = useRef<HTMLElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
-    setFormData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
+  /* Scroll-based shrink state */
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
 
-    if (status !== "idle") {
-      setStatus("idle");
-    }
-  };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setIsSubmitting(true);
-    setStatus("idle");
+  /* GSAP entrance animation */
+  useEffect(() => {
+    const pill = pillRef.current;
+    if (!pill) return;
 
-    try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    const mm = gsap.matchMedia();
 
-      if (!serviceId || !templateId || !publicKey) {
-        throw new Error("EmailJS configuration is missing.");
+    mm.add(
+      {
+        motionOk: "(prefers-reduced-motion: no-preference)",
+        reduced: "(prefers-reduced-motion: reduce)",
+      },
+      (context) => {
+        const { motionOk } = context.conditions as { motionOk: boolean };
+
+        if (!motionOk) {
+          gsap.set(pill, { clearProps: "all", opacity: 1 });
+          return;
+        }
+
+        gsap.from(pill, {
+          y: -22,
+          opacity: 0,
+          duration: 0.8,
+          ease: "expo.out",
+          clearProps: "transform",
+        });
+      },
+      headerRef
+    );
+
+    return () => mm.revert();
+  }, []);
+
+  /* Mobile menu: Escape key, body scroll lock, and GSAP transition */
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        toggleBtnRef.current?.focus();
       }
+    };
 
-      await emailjs.send(
-        serviceId,
-        templateId,
-        formData,
-        publicKey
-      );
+    window.addEventListener("keydown", handleKeyDown);
 
-      setStatus("success");
-      setFormData({
-        from_name: "",
-        from_email: "",
-        service: "",
-        budget: "",
-        timeline: "",
-        message: "",
+    const drawer = drawerRef.current;
+    const mm = gsap.matchMedia();
+
+    if (drawer) {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          drawer,
+          { y: -12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.32, ease: "expo.out" }
+        );
+
+        gsap.from(drawer.querySelectorAll("[data-mobile-item]"), {
+          y: 12,
+          opacity: 0,
+          duration: 0.34,
+          stagger: 0.05,
+          ease: "expo.out",
+          delay: 0.04,
+        });
       });
-    } catch (error) {
-      console.error("EmailJS submission failed:", error);
-      setStatus("error");
-    } finally {
-      setIsSubmitting(false);
     }
-  };
 
-  const closeInquiry = () => {
-    if (isSubmitting) return;
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      mm.revert();
+    };
+  }, [isMobileMenuOpen]);
 
-    setIsInquiryOpen(false);
-    setStatus("idle");
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
   };
 
   return (
     <>
-      <header className="navbar">
-        <div className="container navbar-container">
-          <a href="#home" className="navbar-logo">
-            M Naresh<span></span>
+      <header
+        className={`navbar ${isScrolled ? "navbar--scrolled" : ""}`}
+        ref={headerRef}
+      >
+        <div className="navbar-pill" ref={pillRef}>
+          {/* Brand */}
+          <a
+            href={homeHref}
+            className="navbar-brand"
+            aria-label="MN Digital Solutions home"
+            onClick={closeMobileMenu}
+          >
+           
+            <span className="navbar-brand-text">
+              MN <span>Digital Solutions</span>
+            </span>
           </a>
 
-          <nav className="navbar-links">
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+          {/* Desktop navigation */}
+          <nav className="navbar-links" aria-label="Primary navigation">
+            {navItems.map((item) => {
+              const target = resolveHref(item);
+              const isActive = item.href === "/pricing" && isPricingPage;
+              return (
+                <a
+                  key={item.label}
+                  href={target}
+                  className={`navbar-link ${isActive ? "is-active" : ""}`}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
-          <button
-            type="button"
-            className="navbar-cta"
-            onClick={() => setIsInquiryOpen(true)}
-          >
-            Let's Talk
-          </button>
+          {/* Right actions */}
+          <div className="navbar-actions">
+            <a href={contactHref} className="navbar-cta">
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+            </a>
+
+            <button
+              ref={toggleBtnRef}
+              type="button"
+              className="navbar-toggle"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            >
+              {isMobileMenuOpen ? (
+                <X size={20} strokeWidth={2} aria-hidden="true" />
+              ) : (
+                <Menu size={20} strokeWidth={2} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
-      {isInquiryOpen && (
+      {/* Mobile Menu Drawer */}
+      {isMobileMenuOpen && (
         <div
-          className="inquiry-overlay"
-          onClick={closeInquiry}
+          className="mobile-menu-backdrop"
+          onClick={closeMobileMenu}
+          aria-hidden="false"
         >
           <div
-            className="inquiry-modal"
+            id="mobile-nav-drawer"
+            ref={drawerRef}
+            className="mobile-menu-drawer"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="inquiry-title"
+            aria-label="Mobile navigation"
             onClick={(event) => event.stopPropagation()}
           >
-            <button
-              type="button"
-              className="inquiry-close"
-              aria-label="Close inquiry form"
-              onClick={closeInquiry}
-              disabled={isSubmitting}
+            <nav className="mobile-menu-links" aria-label="Mobile links">
+              {navItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={resolveHref(item)}
+                  className="mobile-menu-link"
+                  data-mobile-item
+                  onClick={closeMobileMenu}
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight size={18} strokeWidth={1.8} aria-hidden="true" />
+                </a>
+              ))}
+            </nav>
+
+            <a
+              href={contactHref}
+              className="btn-primary mobile-menu-cta"
+              data-mobile-item
+              onClick={closeMobileMenu}
             >
-              &times;
-            </button>
-
-            <p className="inquiry-eyebrow">PROJECT INQUIRY</p>
-
-            <h2 id="inquiry-title">
-              Let's build something great.
-            </h2>
-
-            <p className="inquiry-description">
-              Tell me about your project, and let's discuss how I can help.
-            </p>
-
-            {status === "success" ? (
-              <div className="inquiry-feedback inquiry-success" role="status">
-                <h3>Thank you for your inquiry!</h3>
-                <p>
-                  Your message has been sent successfully. I'll review your
-                  project details and get back to you.
-                </p>
-                <button
-                  type="button"
-                  className="inquiry-submit"
-                  onClick={closeInquiry}
-                >
-                  Close
-                </button>
-              </div>
-            ) : (
-              <form className="inquiry-form" onSubmit={handleSubmit}>
-                <div className="inquiry-field">
-                  <label htmlFor="from_name">Full name *</label>
-                  <input
-                    id="from_name"
-                    name="from_name"
-                    type="text"
-                    placeholder="Your name"
-                    value={formData.from_name}
-                    onChange={handleChange}
-                    autoComplete="name"
-                    required
-                  />
-                </div>
-
-                <div className="inquiry-field">
-                  <label htmlFor="from_email">Email address *</label>
-                  <input
-                    id="from_email"
-                    name="from_email"
-                    type="email"
-                    placeholder="you@example.com"
-                    value={formData.from_email}
-                    onChange={handleChange}
-                    autoComplete="email"
-                    required
-                  />
-                </div>
-
-                <div className="inquiry-field">
-                  <label htmlFor="service">Service required *</label>
-                  <select
-                    id="service"
-                    name="service"
-                    value={formData.service}
-                    onChange={handleChange}
-                    required
-                  >
-                    <option value="">Select a service</option>
-                    <option value="Website Development">
-                      Website Development
-                    </option>
-                    <option value="Full Stack Development">
-                      Full Stack Development
-                    </option>
-                    <option value="AI Solutions">
-                      AI Solutions
-                    </option>
-                    <option value="Workflow Automation">
-                      Workflow Automation
-                    </option>
-                    <option value="Website Redesign">
-                      Website Redesign
-                    </option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-
-                <div className="inquiry-field">
-                  <label htmlFor="budget">Estimated budget</label>
-                  <select
-                    id="budget"
-                    name="budget"
-                    value={formData.budget}
-                    onChange={handleChange}
-                  >
-                    <option value="">Select your budget</option>
-                    <option value="Under ₹5,000">Under ₹5,000</option>
-                    <option value="₹5,000–₹15,000">₹5,000–₹15,000</option>
-                    <option value="₹15,000–₹30,000">₹15,000–₹30,000</option>
-                    <option value="₹30,000+">₹30,000+</option>
-                    <option value="Not decided yet">Not decided yet</option>
-                  </select>
-                </div>
-
-                <div className="inquiry-field">
-                  <label htmlFor="timeline">Expected timeline</label>
-                  <select
-                    id="timeline"
-                    name="timeline"
-                    value={formData.timeline}
-                    onChange={handleChange}
-                  >
-                    <option value="">Select a timeline</option>
-                    <option value="As soon as possible">
-                      As soon as possible
-                    </option>
-                    <option value="Within 1–2 weeks">
-                      Within 1–2 weeks
-                    </option>
-                    <option value="Within a month">
-                      Within a month
-                    </option>
-                    <option value="Flexible">Flexible</option>
-                  </select>
-                </div>
-
-                <div className="inquiry-field">
-                  <label htmlFor="message">Tell me about your project *</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    placeholder="What would you like to build?"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-
-                {status === "error" && (
-                  <p className="inquiry-feedback inquiry-error" role="alert">
-                    Your message couldn't be sent. Please try again in a
-                    moment.
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  className="inquiry-submit"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Sending inquiry..." : "Send Inquiry"}
-                </button>
-
-                <p className="inquiry-privacy">
-                  Your details will only be used to respond to your inquiry.
-                </p>
-              </form>
-            )}
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight size={17} strokeWidth={2.2} aria-hidden="true" />
+            </a>
           </div>
         </div>
       )}
